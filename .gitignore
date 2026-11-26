@@ -1,0 +1,20 @@
+# build output
+/target
+
+# local screenshots, self-check renders and debug output never go into the repo
+*.bmp
+*.png
+*.jpg
+*.gif
+screenshots/
+*.log
+
+# editor and OS files
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+
+# local settings, in case someone copies them next to the exe
+settings.ini

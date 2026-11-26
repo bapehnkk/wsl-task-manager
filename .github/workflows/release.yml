@@ -1,0 +1,31 @@
+name: Release
+
+# Push a tag like v0.1.0 to build WslTaskManager.exe on GitHub and attach it to a release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Test
+        run: cargo test --release
+      - name: Build
+        run: cargo build --release
+      - name: Package
+        shell: pwsh
+        run: |
+          Copy-Item target/release/wsl-task-manager.exe WslTaskManager.exe
+          (Get-FileHash WslTaskManager.exe -Algorithm SHA256).Hash.ToLower() + "  WslTaskManager.exe" | Out-File -Encoding ascii WslTaskManager.exe.sha256
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            WslTaskManager.exe
+            WslTaskManager.exe.sha256
+          generate_release_notes: true

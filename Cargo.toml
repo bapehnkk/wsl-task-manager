@@ -1,0 +1,20 @@
+[package]
+name = "wsl-task-manager"
+version = "0.1.0"
+edition = "2024"
+description = "See what is inside VmmemWSL: WSL processes, Docker containers and Linux cache in a native Windows window"
+license = "MIT"
+repository = "https://github.com/bapehnkk/wsl-task-manager"
+readme = "README.md"
+keywords = ["wsl", "task-manager", "windows", "docker", "memory"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+eframe = { version = "0.37.0", default-features = false, features = ["glow", "default_fonts", "clipboard"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
